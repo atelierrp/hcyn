@@ -7,12 +7,38 @@
  */
 export const registrations = [
   {
+    slug: "doi-saket",
+    title: "Luang Nuea / Doi Saket / November - December 2026",
+    city: "Doi Saket",
+    venue: "Luang Nuea",
+    location: "Luang Nuea, Doi Saket, Chiang Mai",
+    status: "upcoming",
+    heroImage: "/images/registrations/doi-saket-sala.jpg",
+    heroImageAlt: "Open-air sala, Luang Nuea, Doi Saket",
+    paragraphs: [
+      "Individual listening sessions in Luang Nuea, Doi Saket, as part of ongoing artistic research.",
+      "Each session lasts approximately 60 minutes, followed by an optional conversation about the experience.",
+    ],
+    practicalLine: "Free participation · By appointment",
+    contactNote: "Contact via WhatsApp or Instagram to arrange a session.",
+    contactLinks: [
+      {
+        label: "WhatsApp",
+        href: "https://wa.me/41772665832",
+      },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/hardcoreyoganidra/",
+      },
+    ],
+  },
+  {
     slug: "bangkok",
     title: "Black Square / Bangkok / October 3, 2026",
     city: "Bangkok",
     venue: "Begrüntes Haus",
     location: "Bangkok",
-    status: "upcoming",
+    status: "past",
     heroImage: "/images/registrations/bangkok-begruentes.jpg",
     heroImageAlt: "Begrüntes Haus, Bangkok",
     paragraphs: [

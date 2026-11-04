@@ -12,6 +12,16 @@
  */
 export const liveEvents = [
   {
+    slug: "doi-saket-nov-dec-2026",
+    title: "Doi Saket",
+    dateLabel: "Nov – Dec 2026",
+    city: "Doi Saket",
+    venue: "Luang Nuea",
+    country: "Thailand",
+    status: "upcoming",
+    registrationRoute: "/register/doi-saket",
+  },
+  {
     slug: "bangkok-tba",
     title: "Bangkok",
     dateLabel: "3 Oct 2026",

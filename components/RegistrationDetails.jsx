@@ -16,7 +16,38 @@ function isExternalHref(href) {
   return /^(https?:|mailto:)/i.test(href);
 }
 
+function CtaLink({ href, label }) {
+  const external = isExternalHref(href);
+  return (
+    <p className="registration-details__cta registration-details__cta--primary">
+      <a
+        className={external ? "registration-details__external" : undefined}
+        href={href}
+        {...(external && !href.startsWith("mailto:")
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
+      >
+        {label}
+      </a>
+    </p>
+  );
+}
+
 function RegistrationCta({ registration }) {
+  if (registration.contactLinks?.length) {
+    return (
+      <>
+        {registration.contactNote ? (
+          <p className="registration-details__practical">
+            {registration.contactNote}
+          </p>
+        ) : null}
+        {registration.contactLinks.map((link) => (
+          <CtaLink key={link.label} href={link.href} label={link.label} />
+        ))}
+      </>
+    );
+  }
   if (!registration.registrationUrl && !registration.registrationLabel) {
     return null;
   }
@@ -24,19 +55,8 @@ function RegistrationCta({ registration }) {
   if (!registration.registrationUrl) {
     return <p className="registration-details__cta">{label}</p>;
   }
-  const external = isExternalHref(registration.registrationUrl);
   return (
-    <p className="registration-details__cta registration-details__cta--primary">
-      <a
-        className={external ? "registration-details__external" : undefined}
-        href={registration.registrationUrl}
-        {...(external && !registration.registrationUrl.startsWith("mailto:")
-          ? { target: "_blank", rel: "noopener noreferrer" }
-          : {})}
-      >
-        {label}
-      </a>
-    </p>
+    <CtaLink href={registration.registrationUrl} label={label} />
   );
 }
 
