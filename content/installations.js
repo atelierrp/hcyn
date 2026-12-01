@@ -4,22 +4,27 @@
  */
 export const installations = [
   {
-    slug: "paradise-bangkok",
-    workTitle: "Paradise",
-    venue: "Braty",
-    location: "Bangkok",
+    slug: "listening-space-wat-umong",
+    workTitle: "Listening Space",
+    listTitle: "Listening Space at Wat Umong",
+    venue: "Wat Umong",
+    location: "Chiang Mai",
     country: "Thailand",
     dateOrYear: "2026",
     status: "upcoming",
-    coverImage: "/images/installations/braty-bangkok-thumb.jpg",
+    coverImage: "/images/installations/wat-umong/wat-umong-building.jpg",
     images: [
       {
-        src: "/images/installations/braty-bangkok-thumb.jpg",
-        alt: "Braty, Bangkok",
+        src: "/images/installations/wat-umong/wat-umong-building.jpg",
+        alt: "Listening Space building, Wat Umong, Chiang Mai",
+      },
+      {
+        src: "/images/installations/wat-umong/listening-space-wat-umong.jpg",
+        alt: "Listening Space, Wat Umong, Chiang Mai",
       },
     ],
-    description: "Details TBA",
-    note: "No installation body content found in source. Scaffolded from sitemap route + homepage line “TBA — Bangkok”. Venue name “Braty” comes from the planned route slug only — confirm before publishing.",
+    description:
+      "A sound installation in a sala at Wat Umong temple. An ongoing guided listening sequence in Thai and English. You can drift, fall asleep, listen, change position or leave.",
   },
   {
     slug: "black-square-chiang-mai",
@@ -73,7 +78,7 @@ export const installations = [
     country: "Thailand",
     dateOrYear: "2025",
     status: "past",
-    coverImage: "/images/installations/haan-hall/hcyn-haan-2-01-b.jpg",
+    coverImage: "/images/installations/haan-hall/hcyn-haan-2-03.jpg",
     images: [
       {
         src: "/images/installations/haan-hall/hcyn-haan-2-03.jpg",

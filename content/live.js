@@ -12,6 +12,17 @@
  */
 export const liveEvents = [
   {
+    slug: "wat-umong-dec-2027",
+    title: "Listening Space",
+    dateLabel: "19 Dec 2026",
+    date: "2027-12-19",
+    city: "Wat Umong CNX",
+    venue: "Listening Space",
+    country: "Thailand",
+    status: "upcoming",
+    installationRoute: "/installations/listening-space-wat-umong",
+  },
+  {
     slug: "doi-saket-nov-dec-2026",
     title: "Doi Saket",
     dateLabel: "Nov – Dec 2026",
