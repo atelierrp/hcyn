@@ -738,7 +738,7 @@ html:has(.install-detail--desktop) body {
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #111;
+  background: var(--color-bg);
 }
 
 .install-grid__image {
@@ -1632,6 +1632,7 @@ html:has(.project-page) .home-bg-slot__veil {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .home-bg__media {

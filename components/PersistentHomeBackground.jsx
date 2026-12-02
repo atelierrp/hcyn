@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 
 const POSTER = "/video/begruntes-web-img.jpg";
 const VIDEO_DESKTOP = "/video/begruntes-web-mute.mp4";
-const VIDEO_MOBILE = "/video/begruntes-web-mobile.mp4";
-const AUDIO_SRC = "/video/mae-web-loop.mp3";
+const AUDIO_SRC = "/video/mae-m-web.mp3";
+const MOBILE_MQ = "(max-width: 767px)";
 
 /**
  * Home wallpaper flag:
@@ -60,11 +60,20 @@ export function PersistentHomeBackground() {
   const isHome = pathname === "/";
   // Fade the button in after mount so the first paint doesn't pop in.
   const [mounted, setMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
+    const media = window.matchMedia(MOBILE_MQ);
+    const sync = () => setIsMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
     const id = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(id);
+    return () => {
+      cancelAnimationFrame(id);
+      media.removeEventListener("change", sync);
+    };
   }, []);
   const soundVisible = mounted && isHome;
+  const showVideo = HOME_BG_VIDEO && mounted && !isMobile;
 
   useEffect(() => {
     return () => {
@@ -117,7 +126,7 @@ export function PersistentHomeBackground() {
         <div className="home-bg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="home-bg__poster" src={POSTER} alt="" />
-          {HOME_BG_VIDEO ? (
+          {showVideo ? (
             <video
               className="home-bg__media"
               autoPlay
@@ -126,11 +135,6 @@ export function PersistentHomeBackground() {
               playsInline
               poster={POSTER}
             >
-              <source
-                src={VIDEO_MOBILE}
-                type="video/mp4"
-                media="(max-width: 767px)"
-              />
               <source src={VIDEO_DESKTOP} type="video/mp4" />
             </video>
           ) : null}
