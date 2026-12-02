@@ -6,7 +6,7 @@ export const installations = [
   {
     slug: "listening-space-wat-umong",
     workTitle: "Listening Space",
-    listTitle: "Listening Space at Wat Umong",
+    listTitle: "Upcoming: Listening Space at Wat Umong",
     venue: "Wat Umong",
     location: "Chiang Mai",
     country: "Thailand",

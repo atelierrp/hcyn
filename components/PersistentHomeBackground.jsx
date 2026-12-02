@@ -2,65 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const YOUTUBE_ID = "eBnWYTcDTuw";
-const POSTER = "/images/home-bg-high.jpg";
-const IFRAME_ID = "hcyn-home-yt";
+const POSTER = "/video/begruntes-web-img.jpg";
+const VIDEO_DESKTOP = "/video/begruntes-web-mute.mp4";
+const VIDEO_MOBILE = "/video/begruntes-web-mobile.mp4";
+const AUDIO_SRC = "/video/mae-web.mp3";
 
 /**
  * Home wallpaper flag:
- *   true  → YouTube loop with sound button; still image is the poster
- *   false → static still image only (no sound button)
+ *   true  → looping MP4 wallpaper + separate MP3 audio button
+ *   false → static poster image only (no sound button)
  */
-const HOME_BG_VIDEO = false;
+const HOME_BG_VIDEO = true;
 
-/** Stable embed URL (no window.origin) so SSR and client hydrate match. */
-const EMBED_SRC = (() => {
-  const params = new URLSearchParams({
-    autoplay: "1",
-    mute: "1",
-    controls: "0",
-    loop: "1",
-    playlist: YOUTUBE_ID,
-    playsinline: "1",
-    modestbranding: "1",
-    rel: "0",
-    iv_load_policy: "3",
-    disablekb: "1",
-    fs: "0",
-    enablejsapi: "1",
-  });
-  return `https://www.youtube.com/embed/${YOUTUBE_ID}?${params.toString()}`;
-})();
+const VOLUME_FADE_MS = 1000;
 
-function loadYouTubeAPI() {
-  if (typeof window === "undefined") {
-    return Promise.reject(new Error("no window"));
-  }
-  if (window.YT?.Player) {
-    return Promise.resolve(window.YT);
-  }
-  return new Promise((resolve) => {
-    const previous = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      previous?.();
-      resolve(window.YT);
-    };
-    if (
-      !document.querySelector(
-        'script[src="https://www.youtube.com/iframe_api"]',
-      )
-    ) {
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(tag);
-    }
-  });
-}
-
-const VOLUME_FADE_MS = 500;
-
-function fadeYouTubeVolume(player, from, to, durationMs, onDone) {
-  if (!player || typeof player.setVolume !== "function") {
+function fadeAudioVolume(audio, from, to, durationMs, onDone) {
+  if (!audio) {
     onDone?.();
     return () => {};
   }
@@ -72,12 +29,7 @@ function fadeYouTubeVolume(player, from, to, durationMs, onDone) {
   const tick = (now) => {
     if (cancelled) return;
     const t = Math.min(1, (now - start) / durationMs);
-    const value = Math.round(from + (to - from) * t);
-    try {
-      player.setVolume(value);
-    } catch {
-      /* ignore */
-    }
+    audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
     if (t < 1) {
       frame = requestAnimationFrame(tick);
     } else {
@@ -99,45 +51,20 @@ function fadeYouTubeVolume(player, from, to, durationMs, onDone) {
  * register pages via CSS).
  */
 export function PersistentHomeBackground() {
-  const playerRef = useRef(null);
+  const audioRef = useRef(null);
   const mutedRef = useRef(true);
   const fadeCancelRef = useRef(null);
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    if (!HOME_BG_VIDEO) return;
-    let cancelled = false;
-
-    loadYouTubeAPI()
-      .then((YT) => {
-        if (cancelled || playerRef.current) return;
-
-        const player = new YT.Player(IFRAME_ID, {
-          events: {
-            onReady: (event) => {
-              if (cancelled) return;
-              playerRef.current = event.target;
-              event.target.mute();
-              event.target.setVolume(0);
-              event.target.playVideo();
-            },
-          },
-        });
-        playerRef.current = player;
-      })
-      .catch(() => {
-        /* wallpaper still plays muted via embed params */
-      });
-
     return () => {
-      cancelled = true;
       fadeCancelRef.current?.();
     };
   }, []);
 
   function toggleSound(event) {
     event.stopPropagation();
-    const player = playerRef.current;
+    const audio = audioRef.current;
     const nextMuted = !mutedRef.current;
     mutedRef.current = nextMuted;
     setMuted(nextMuted);
@@ -145,48 +72,31 @@ export function PersistentHomeBackground() {
     fadeCancelRef.current?.();
     fadeCancelRef.current = null;
 
-    if (!player) return;
+    if (!audio) return;
 
-    try {
-      player.playVideo();
-
-      if (nextMuted) {
-        // Fade out, then mute
-        let from = 100;
-        try {
-          from = player.getVolume?.() ?? 100;
-        } catch {
-          from = 100;
-        }
-        fadeCancelRef.current = fadeYouTubeVolume(
-          player,
-          from,
-          0,
-          VOLUME_FADE_MS,
-          () => {
-            try {
-              player.mute();
-            } catch {
-              /* ignore */
-            }
-          },
-        );
-      } else {
-        // Unmute at 0, then fade in
-        try {
-          player.setVolume(0);
-          player.unMute();
-        } catch {
-          /* ignore */
-        }
-        fadeCancelRef.current = fadeYouTubeVolume(player, 0, 100, VOLUME_FADE_MS);
+    if (nextMuted) {
+      fadeCancelRef.current = fadeAudioVolume(
+        audio,
+        audio.volume,
+        0,
+        VOLUME_FADE_MS,
+        () => {
+          audio.pause();
+        },
+      );
+    } else {
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          /* ignore if audio file not yet added or blocked */
+        });
       }
-    } catch {
-      /* player not ready yet */
+      fadeCancelRef.current = fadeAudioVolume(audio, 0, 1, VOLUME_FADE_MS);
     }
   }
 
-  const label = muted ? "unmute" : "mute";
+  const label = muted ? "sound off" : "sound on";
 
   return (
     <>
@@ -195,31 +105,39 @@ export function PersistentHomeBackground() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="home-bg__poster" src={POSTER} alt="" />
           {HOME_BG_VIDEO ? (
-            <iframe
-              id={IFRAME_ID}
-              className="home-bg__iframe"
-              src={EMBED_SRC}
-              title="Hardcore Yoga Nidra"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              tabIndex={-1}
-            />
+            <video
+              className="home-bg__media"
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={POSTER}
+            >
+              <source
+                src={VIDEO_MOBILE}
+                type="video/mp4"
+                media="(max-width: 767px)"
+              />
+              <source src={VIDEO_DESKTOP} type="video/mp4" />
+            </video>
           ) : null}
         </div>
         <div className="home-bg-slot__veil" />
       </div>
 
       {HOME_BG_VIDEO ? (
-        <button
-          type="button"
-          className="home-sound-toggle"
-          aria-pressed={!muted}
-          aria-label={muted ? "Unmute sound" : "Mute sound"}
-          onClick={toggleSound}
-        >
-          {label}
-        </button>
+        <>
+          <audio ref={audioRef} src={AUDIO_SRC} loop preload="none" />
+          <button
+            type="button"
+            className="home-sound-toggle"
+            aria-pressed={!muted}
+            aria-label={muted ? "Sound off, turn on" : "Sound on, turn off"}
+            onClick={toggleSound}
+          >
+            {label}
+          </button>
+        </>
       ) : null}
     </>
   );

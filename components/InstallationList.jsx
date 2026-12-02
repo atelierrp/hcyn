@@ -50,14 +50,13 @@ function InstallationCard({ installation }) {
   );
 }
 
-function InstallationSection({ id, title, items, emptyLabel = "TBA" }) {
+export function InstallationList({ upcoming, past }) {
+  const items = [...upcoming, ...past];
+
   return (
-    <section className="install-section" aria-labelledby={id}>
-      <h2 className="install-section__title" id={id}>
-        {title}
-      </h2>
+    <div className="install-list">
       {items.length === 0 ? (
-        <p className="install-section__empty">{emptyLabel}</p>
+        <p className="install-section__empty">TBA</p>
       ) : (
         <ul className="install-grid">
           {items.map((installation) => (
@@ -68,26 +67,6 @@ function InstallationSection({ id, title, items, emptyLabel = "TBA" }) {
           ))}
         </ul>
       )}
-    </section>
-  );
-}
-
-export function InstallationList({ upcoming, past }) {
-  return (
-    <div className="install-list">
-      <InstallationSection
-        id="installations-upcoming"
-        title="upcoming"
-        items={upcoming}
-        emptyLabel="TBA"
-      />
-      {past.length > 0 ? (
-        <InstallationSection
-          id="installations-past"
-          title="archive"
-          items={past}
-        />
-      ) : null}
     </div>
   );
 }
