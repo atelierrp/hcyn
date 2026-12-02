@@ -6,7 +6,7 @@ export const installations = [
   {
     slug: "listening-space-wat-umong",
     workTitle: "Listening Space",
-    listTitle: "Upcoming: Listening Space at Wat Umong",
+    listTitle: "Upcoming: Wat Umong",
     venue: "Wat Umong",
     location: "Chiang Mai",
     country: "Thailand",
@@ -25,6 +25,40 @@ export const installations = [
     ],
     description:
       "A sound installation in a sala at Wat Umong temple. An ongoing guided listening sequence in Thai and English. You can drift, fall asleep, listen, change position or leave.",
+  },
+  {
+    slug: "black-square-live",
+    workTitle: "Black Square Live",
+    venue: "Begrüntes Haus",
+    location: "Bangkok",
+    country: "Thailand",
+    dateOrYear: "2026",
+    status: "past",
+    coverImage: "/images/installations/black-square-live/PI_02962.jpg",
+    images: [
+      {
+        src: "/images/installations/black-square-live/PI_02962.jpg",
+        alt: "Black Square Live, Begrüntes Haus, Bangkok 2026",
+      },
+      {
+        src: "/images/installations/black-square-live/PI_02965.jpg",
+        alt: "Black Square Live, Begrüntes Haus, Bangkok 2026",
+      },
+      {
+        src: "/images/installations/black-square-live/PI_02979.jpg",
+        alt: "Black Square Live, Begrüntes Haus, Bangkok 2026",
+      },
+      {
+        src: "/images/installations/black-square-live/PI_03011.jpg",
+        alt: "Black Square Live, Begrüntes Haus, Bangkok 2026",
+      },
+      {
+        src: "/images/installations/black-square-live/PI_03038.jpg",
+        alt: "Black Square Live, Begrüntes Haus, Bangkok 2026",
+      },
+    ],
+    description:
+      "Black Square presented as a live session for 12 bodies inside the concrete hall of Begrüntes Haus.",
   },
   {
     slug: "black-square-chiang-mai",

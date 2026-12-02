@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const POSTER = "/video/begruntes-web-img.jpg";
 const VIDEO_DESKTOP = "/video/begruntes-web-mute.mp4";
 const VIDEO_MOBILE = "/video/begruntes-web-mobile.mp4";
-const AUDIO_SRC = "/video/mae-web.mp3";
+const AUDIO_SRC = "/video/mae-web-loop.mp3";
 
 /**
  * Home wallpaper flag:
@@ -55,6 +56,15 @@ export function PersistentHomeBackground() {
   const mutedRef = useRef(true);
   const fadeCancelRef = useRef(null);
   const [muted, setMuted] = useState(true);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  // Fade the button in after mount so the first paint doesn't pop in.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const soundVisible = mounted && isHome;
 
   useEffect(() => {
     return () => {
@@ -62,10 +72,8 @@ export function PersistentHomeBackground() {
     };
   }, []);
 
-  function toggleSound(event) {
-    event.stopPropagation();
+  function applySound(nextMuted) {
     const audio = audioRef.current;
-    const nextMuted = !mutedRef.current;
     mutedRef.current = nextMuted;
     setMuted(nextMuted);
 
@@ -96,7 +104,12 @@ export function PersistentHomeBackground() {
     }
   }
 
-  const label = muted ? "sound off" : "sound on";
+  function toggleSound(event) {
+    event.stopPropagation();
+    applySound(!mutedRef.current);
+  }
+
+  const label = muted ? "sound on" : "mute";
 
   return (
     <>
@@ -130,9 +143,14 @@ export function PersistentHomeBackground() {
           <audio ref={audioRef} src={AUDIO_SRC} loop preload="none" />
           <button
             type="button"
-            className="home-sound-toggle"
+            className={
+              soundVisible
+                ? "home-sound-toggle"
+                : "home-sound-toggle home-sound-toggle--hidden"
+            }
+            tabIndex={soundVisible ? 0 : -1}
             aria-pressed={!muted}
-            aria-label={muted ? "Sound off, turn on" : "Sound on, turn off"}
+            aria-label={muted ? "Turn sound on" : "Mute sound"}
             onClick={toggleSound}
           >
             {label}

@@ -690,6 +690,7 @@ html:has(.install-detail--desktop) body {
   display: flex;
   flex-direction: column;
   gap: var(--section-stack-gap);
+  padding-top: var(--section-stack-gap);
 }
 
 .install-section__title {
@@ -710,8 +711,8 @@ html:has(.install-detail--desktop) body {
 .install-grid {
   --install-thumb-width: 14rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, var(--install-thumb-width)));
-  gap: 1.25rem 2rem;
+  grid-template-columns: repeat(auto-fill, var(--install-thumb-width));
+  gap: 3.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1548,7 +1549,17 @@ html:has(.page-home) body {
   pointer-events: auto;
   touch-action: manipulation;
   opacity: 1;
-  transition: opacity 0.3s ease;
+  visibility: visible;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+/* Hidden off-home: fades out and stops taking taps */
+.home-sound-toggle--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .home-sound-toggle:focus,
