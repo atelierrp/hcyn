@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const POSTER = "/video/begruntes-web-img.jpg";
 const VIDEO_DESKTOP = "/video/begruntes-web-mute.mp4";
-const AUDIO_SRC = "/video/mae-m-web.mp3";
+const AUDIO_SRC = "/video/web-refuge.mp3";
 const MOBILE_MQ = "(max-width: 767px)";
 
 /**
