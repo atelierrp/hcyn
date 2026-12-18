@@ -1,3 +1,4 @@
+import { Noto_Sans_Thai } from "next/font/google";
 import localFont from "next/font/local";
 import { PersistentHomeBackground } from "@/components/PersistentHomeBackground";
 import { SiteChrome } from "@/components/SiteChrome";
@@ -26,6 +27,13 @@ const greedWideBold = localFont({
   style: "normal",
   variable: "--font-greed-wide-bold",
   display: "block",
+});
+
+const notoSansThai = Noto_Sans_Thai({
+  weight: "400",
+  subsets: ["thai"],
+  variable: "--font-noto-thai",
+  display: "swap",
 });
 
 export const metadata = {
@@ -63,7 +71,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${greedRegular.variable} ${greedExtended.variable} ${greedWideBold.variable}`}
+      className={`${greedRegular.variable} ${greedExtended.variable} ${greedWideBold.variable} ${notoSansThai.variable}`}
     >
       <body>
         <PersistentHomeBackground />

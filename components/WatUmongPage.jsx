@@ -33,6 +33,7 @@ function LanguageSwitcher({ locale, onChange }) {
       </span>
       <button
         type="button"
+        lang="th"
         className={
           locale === "th"
             ? "lang-switcher__option lang-switcher__option--active"
@@ -64,7 +65,14 @@ export function WatUmongPage() {
 
   return (
     <ContentPage>
-      <article className="registration-details prose-body watumong-page">
+        <article
+          className={
+            locale === "th"
+              ? "registration-details prose-body watumong-page watumong-page--th"
+              : "registration-details prose-body watumong-page"
+          }
+          lang={locale}
+        >
         <LanguageSwitcher locale={locale} onChange={setLocale} />
         <h1 className="prose-heading project-page__title">{copy.title}</h1>
 

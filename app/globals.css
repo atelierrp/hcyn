@@ -1,7 +1,12 @@
 :root {
-  --font-family-body: var(--font-greed-regular), system-ui, sans-serif;
-  --font-family-nav: var(--font-greed-extended), system-ui, sans-serif;
+  --font-family-body: var(--font-greed-regular), var(--font-noto-thai), system-ui,
+    sans-serif;
+  --font-family-nav: var(--font-greed-extended), var(--font-noto-thai), system-ui,
+    sans-serif;
   --font-family-logo: var(--font-greed-wide-bold), system-ui, sans-serif;
+  --font-family-thai: var(--font-noto-thai), system-ui, sans-serif;
+  /* Thai needs more leading than Greed’s 1 */
+  --line-height-thai: 1.45;
 
   /* XL — logo */
   --font-size-xl: clamp(2.25rem, 7.5vw, 4.75rem);
@@ -1666,6 +1671,25 @@ html:has(.watumong-page) .home-bg-slot__veil {
   margin-top: 2em;
   margin-bottom: 0.5em;
   color: var(--color-white);
+}
+
+/* Thai locale: Noto Sans Thai + readable line-height */
+.watumong-page--th,
+.watumong-page--th p,
+.watumong-page--th li,
+.watumong-page--th .prose-heading,
+.watumong-page--th .project-page__title {
+  font-family: var(--font-family-thai);
+  line-height: var(--line-height-thai);
+}
+
+.watumong-page--th .project-page__title {
+  line-height: 1.3;
+}
+
+.lang-switcher__option[lang="th"] {
+  font-family: var(--font-family-thai);
+  line-height: var(--line-height-thai);
 }
 
 .watumong-page .registration-details__media img {

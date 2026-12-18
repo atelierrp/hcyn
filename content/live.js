@@ -20,7 +20,7 @@ export const liveEvents = [
     venue: "Listening Space",
     country: "Thailand",
     status: "upcoming",
-    installationRoute: "/installations/listening-space-wat-umong",
+    registrationRoute: "/watumong",
   },
   {
     slug: "doi-saket-nov-dec-2026",
