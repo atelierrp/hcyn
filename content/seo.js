@@ -68,6 +68,16 @@ export const seo = {
     priority: 0.8,
   },
 
+  watumong: {
+    path: "/watumong",
+    index: true,
+    title: "Listening space - Wat Umong",
+    description:
+      "A continuous sound installation by Hardcore Yoga Nidra at Wat Umong. Saturday, 19 December 2026, 9am–6pm. Free admission.",
+    changeFrequency: "weekly",
+    priority: 0.9,
+  },
+
   notFound: {
     index: false,
     title: "Page not found",

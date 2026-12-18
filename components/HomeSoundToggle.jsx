@@ -10,13 +10,16 @@ const MOBILE_MQ = "(max-width: 767px)";
 /**
  * Top-layer mute control. Calls the wallpaper applier in the same tap turn.
  * Phone: home always; other routes only while unmuted (so you can mute).
- * Desktop: always available — except register pages (hidden).
+ * Desktop: always available — except register / watumong pages (hidden).
  */
 export function HomeSoundToggle() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isRegister =
-    pathname === "/register" || pathname.startsWith("/register/");
+  const hideSound =
+    pathname === "/register" ||
+    pathname.startsWith("/register/") ||
+    pathname === "/watumong" ||
+    pathname.startsWith("/watumong/");
   const [muted, setMuted] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -46,9 +49,9 @@ export function HomeSoundToggle() {
     applyHomeSoundMuted(nextMuted);
   }
 
-  // Register: always hide. Phone: home, or other routes while unmuted. Desktop: show.
+  // Register / watumong: always hide. Phone: home, or other routes while unmuted. Desktop: show.
   const visible =
-    !isRegister && (!isMobile || isHome || !muted);
+    !hideSound && (!isMobile || isHome || !muted);
 
   const node = (
     <div

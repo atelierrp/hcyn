@@ -1611,9 +1611,91 @@ html[data-scroll-faded="true"] .home-bg-slot__veil {
 /* Black pages: veil on first paint without a blocking <script> */
 html:has(.install-detail) .home-bg-slot__veil,
 html:has(.registration-details) .home-bg-slot__veil,
-html:has(.project-page) .home-bg-slot__veil {
+html:has(.project-page) .home-bg-slot__veil,
+html:has(.watumong-page) .home-bg-slot__veil {
   opacity: 1;
   transition: none;
+}
+
+/* —— Wat Umong event page —— */
+
+.lang-switcher {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  font-family: var(--font-family-nav);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-white);
+  letter-spacing: 0.01em;
+}
+
+.lang-switcher__option {
+  margin: 0;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.lang-switcher__option--active {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lang-switcher__option:focus,
+.lang-switcher__option:focus-visible {
+  outline: none;
+}
+
+.lang-switcher__sep {
+  color: var(--color-white);
+  padding: 0 0.1rem;
+}
+
+.watumong-page .prose-heading:not(.project-page__title) {
+  font-family: var(--font-family-nav);
+  font-size: var(--font-size-main);
+  font-weight: 400;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  color: var(--color-white);
+}
+
+.watumong-page .registration-details__media img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.watumong-page__schedule {
+  margin: 0.75em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.watumong-page__invite {
+  margin-top: 1.25em;
+}
+
+.watumong-page__invite-link {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+@media (max-width: 767px) {
+  .lang-switcher {
+    justify-content: center;
+    margin: 0 0 2rem;
+    font-size: var(--font-size-main);
+    white-space: nowrap;
+  }
 }
 
 .home-bg {

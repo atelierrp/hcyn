@@ -16,6 +16,15 @@ function isRegisterPath(pathname) {
   return pathname === "/register" || pathname.startsWith("/register/");
 }
 
+/** Register + event pages: no site nav, black from first paint. */
+function isSoloContentPath(pathname) {
+  return (
+    isRegisterPath(pathname) ||
+    pathname === "/watumong" ||
+    pathname.startsWith("/watumong/")
+  );
+}
+
 function isProjectPath(pathname) {
   return pathname === "/project" || pathname.startsWith("/project/");
 }
@@ -23,23 +32,24 @@ function isProjectPath(pathname) {
 /**
  * Desktop: logo top-left; nav top-left (fades on scroll); content under black panel.
  * Mobile: SVG logo + nav fixed bottom (60/40), vertically matched; no page-top logo.
- * Installation detail, register, and project pages start fully black (wallpaper faded).
+ * Installation detail, register, watumong, and project pages start fully black (wallpaper faded).
  */
 export function SiteChrome({ children }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isInstallationDetail = isInstallationDetailPath(pathname);
-  const isRegister = isRegisterPath(pathname);
+  const isSoloContent = isSoloContentPath(pathname);
   const isProject = isProjectPath(pathname);
-  const forceBlack = isInstallationDetail || isRegister || isProject;
+  const forceBlack = isInstallationDetail || isSoloContent || isProject;
   const [navFaded, setNavFaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.registerPage = isRegister
+    // Reuses register-page CSS (no nav, no mute, zero content offset).
+    document.documentElement.dataset.registerPage = isSoloContent
       ? "true"
       : "false";
-  }, [isRegister]);
+  }, [isSoloContent]);
 
   useLayoutEffect(() => {
     const media = window.matchMedia(MOBILE_MQ);
@@ -62,15 +72,15 @@ export function SiteChrome({ children }) {
 
       const scrolled = window.scrollY > FADE_AFTER_PX;
       // Mobile: bottom chrome stays put — never fade.
-      // Installation detail + register keep nav visible (full-black pages).
+      // Installation detail + solo content keep nav visible (full-black pages).
       setNavFaded(
-        isMobile || isInstallationDetail || isRegister ? false : scrolled,
+        isMobile || isInstallationDetail || isSoloContent ? false : scrolled,
       );
       document.documentElement.dataset.scrollFaded =
         forceBlack || scrolled ? "true" : "false";
-      // Mute never fades on install/register/project (same as nav on those pages).
+      // Mute never fades on install/register/watumong/project (same as nav on those pages).
       document.documentElement.dataset.soundFaded =
-        isInstallationDetail || isRegister || isProject
+        isInstallationDetail || isSoloContent || isProject
           ? "false"
           : scrolled
             ? "true"
@@ -85,7 +95,7 @@ export function SiteChrome({ children }) {
   }, [
     forceBlack,
     isInstallationDetail,
-    isRegister,
+    isSoloContent,
     isProject,
     isMobile,
     isHome,
@@ -100,13 +110,13 @@ export function SiteChrome({ children }) {
 
         <div
           className={
-            isRegister || navFaded
+            isSoloContent || navFaded
               ? "site-nav-fixed site-nav-fixed--faded"
               : "site-nav-fixed"
           }
-          {...(isRegister ? { "aria-hidden": true } : {})}
+          {...(isSoloContent ? { "aria-hidden": true } : {})}
         >
-          {isRegister ? null : <SiteNav />}
+          {isSoloContent ? null : <SiteNav />}
         </div>
       </div>
 
