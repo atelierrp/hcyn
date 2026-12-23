@@ -971,6 +971,26 @@ html:has(.install-detail--desktop) body {
   transform: translateY(0);
 }
 
+.install-detail__stage-image--loading .install-detail__image {
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+.install-detail__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-family: var(--font-family-nav);
+  font-size: var(--font-size-small);
+  font-weight: 400;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .install-detail__stage--animating.install-detail__stage--open .install-detail__stage-image,
 .install-detail__stage--animating.install-detail__stage--closing .install-detail__stage-image {
   transition: transform 0.75s ease;

@@ -5,26 +5,32 @@
 export const installations = [
   {
     slug: "listening-space-wat-umong",
-    workTitle: "Listening Space",
-    listTitle: "Upcoming: Wat Umong",
-    venue: "Wat Umong",
+    workTitle: "Listening space - Wat Umong",
+    listTitle: "Wat Umong",
+    venue: "Wat Umong Temple",
     location: "Chiang Mai",
     country: "Thailand",
     dateOrYear: "2026",
+    detailDate: "19 December 2026",
     status: "upcoming",
     coverImage: "/images/installations/wat-umong/wat-umong-building.jpg",
     images: [
       {
-        src: "/images/installations/wat-umong/wat-umong-building.jpg",
-        alt: "Listening Space building, Wat Umong, Chiang Mai",
+        src: "/images/installations/wat-umong/listening-space-02.jpg",
+        alt: "Listening Space at night with mats, Wat Umong, Chiang Mai",
       },
       {
-        src: "/images/installations/wat-umong/listening-space-wat-umong.jpg",
-        alt: "Listening Space, Wat Umong, Chiang Mai",
+        src: "/images/installations/wat-umong/listening-space-03.jpg",
+        alt: "Listening Space side view with mat and speakers, Wat Umong, Chiang Mai",
+      },
+      {
+        src: "/images/installations/wat-umong/listening-space-04.jpg",
+        alt: "Listening Space through the sala windows, Wat Umong, Chiang Mai",
       },
     ],
     description:
-      "A sound installation in a sala at Wat Umong temple. An ongoing guided listening sequence in Thai and English. You can drift, fall asleep, listen, change position or leave.",
+      "A continuous nine-hour sound installation at Kunna Dhamma Camp Sala, Wat Umong Temple, with guidance in Thai and English.\n\nThe installation incorporated the temple’s existing sound system. Visitors could enter, leave or return at any time.\n\nPart of ongoing artistic research exploring listening spaces as temporary places of refuge.",
+    credits: "Thai translation and voice: Mintralux Miko Danklang.",
   },
   {
     slug: "black-square-live",

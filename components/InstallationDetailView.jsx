@@ -12,6 +12,20 @@ import { InstallationDetailImage } from "@/components/InstallationDetailImage";
 const SCROLL_GAP_PX = 48;
 const PREVIEW_EXTRA_OFFSET_PX = 40;
 const GALLERY_TRANSITION_MS = 750;
+const LOADER_DELAY_MS = 80;
+
+function preloadSrc(src) {
+  const img = new window.Image();
+  img.decoding = "async";
+  img.src = src;
+  if (img.complete && img.naturalWidth > 0) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    img.onload = () => resolve();
+    img.onerror = () => resolve();
+  });
+}
 
 const GALLERY_HTML_CLASS = "install-detail-gallery-active";
 const MOBILE_MQ = "(max-width: 767px)";
@@ -76,7 +90,10 @@ function InstallationDetailDesktop({ header, images }) {
   const [galleryClosing, setGalleryClosing] = useState(false);
   const [stageAnimating, setStageAnimating] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [pendingIndex, setPendingIndex] = useState(null);
+  const [showLoader, setShowLoader] = useState(false);
   activeIndexRef.current = activeIndex;
+  const displayIndex = pendingIndex ?? activeIndex;
 
   const openGallery = useCallback(
     (index) => {
@@ -124,12 +141,51 @@ function InstallationDetailDesktop({ header, images }) {
   const goNext = useCallback(
     (event) => {
       event.stopPropagation();
-      setActiveIndex((current) =>
-        current < images.length - 1 ? current + 1 : 0,
-      );
+      if (images.length < 2) return;
+      setPendingIndex((current) => {
+        const from = current ?? activeIndexRef.current;
+        return from < images.length - 1 ? from + 1 : 0;
+      });
     },
     [images.length],
   );
+
+  useEffect(() => {
+    if (pendingIndex === null) return;
+    if (pendingIndex === activeIndex) {
+      setPendingIndex(null);
+      setShowLoader(false);
+      return;
+    }
+
+    let cancelled = false;
+    const src = images[pendingIndex]?.src;
+    if (!src) return;
+
+    const loaderTimer = window.setTimeout(() => {
+      if (!cancelled) setShowLoader(true);
+    }, LOADER_DELAY_MS);
+
+    preloadSrc(src).then(() => {
+      window.clearTimeout(loaderTimer);
+      if (cancelled) return;
+      setActiveIndex(pendingIndex);
+      setPendingIndex(null);
+      setShowLoader(false);
+    });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(loaderTimer);
+    };
+  }, [pendingIndex, activeIndex, images]);
+
+  useEffect(() => {
+    if (images.length < 2) return;
+    const nextIndex = activeIndex < images.length - 1 ? activeIndex + 1 : 0;
+    const nextSrc = images[nextIndex]?.src;
+    if (nextSrc) preloadSrc(nextSrc);
+  }, [activeIndex, images]);
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -230,6 +286,7 @@ function InstallationDetailDesktop({ header, images }) {
 
   const activeImage = images[activeIndex];
   const galleryVisible = galleryOpen && !galleryClosing;
+  const imageLoading = pendingIndex !== null && showLoader;
 
   const stageClassName = [
     "install-detail__stage",
@@ -257,9 +314,9 @@ function InstallationDetailDesktop({ header, images }) {
                 event.stopPropagation();
                 goNext(event);
               }}
-              aria-label={`Next image (${activeIndex + 1} of ${images.length})`}
+              aria-label={`Next image (${displayIndex + 1} of ${images.length})`}
             >
-              {activeIndex + 1}/{images.length}
+              {displayIndex + 1}/{images.length}
             </button>
             {galleryOpen ? (
               <button
@@ -298,7 +355,11 @@ function InstallationDetailDesktop({ header, images }) {
             >
               <button
                 type="button"
-                className="install-detail__stage-image"
+                className={
+                  imageLoading
+                    ? "install-detail__stage-image install-detail__stage-image--loading"
+                    : "install-detail__stage-image"
+                }
                 draggable={false}
                 onDragStart={(event) => event.preventDefault()}
                 onClick={(event) => {
@@ -309,9 +370,10 @@ function InstallationDetailDesktop({ header, images }) {
                   }
                   openGallery();
                 }}
+                aria-busy={imageLoading}
                 aria-label={
                   galleryVisible
-                    ? `Next image (${activeIndex + 1} of ${images.length})`
+                    ? `Next image (${displayIndex + 1} of ${images.length})`
                     : "Open installation gallery"
                 }
               >
@@ -321,6 +383,11 @@ function InstallationDetailDesktop({ header, images }) {
                   alt={activeImage.alt}
                   loading="eager"
                 />
+                {imageLoading ? (
+                  <span className="install-detail__loader" aria-live="polite">
+                    loading
+                  </span>
+                ) : null}
               </button>
             </div>
           </section>

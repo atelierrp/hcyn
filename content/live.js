@@ -16,10 +16,10 @@ export const liveEvents = [
     title: "Listening Space",
     dateLabel: "19 Dec 2026",
     date: "2027-12-19",
-    city: "Wat Umong CNX",
+    city: "Wat Umong",
     venue: "Listening Space",
     country: "Thailand",
-    status: "upcoming",
+    status: "past",
     registrationRoute: "/watumong",
   },
   {
@@ -29,7 +29,7 @@ export const liveEvents = [
     city: "Doi Saket",
     venue: "Luang Nuea",
     country: "Thailand",
-    status: "upcoming",
+    status: "past",
     registrationRoute: "/register/doi-saket",
   },
   {

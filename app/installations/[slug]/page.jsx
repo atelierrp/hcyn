@@ -40,7 +40,9 @@ export default async function InstallationDetailPage({ params }) {
     <>
       <h1 className="install-detail__title">{installation.workTitle}</h1>
       {place ? <p className="install-detail__meta">{place}</p> : null}
-      <p className="install-detail__meta">{installation.dateOrYear}</p>
+      <p className="install-detail__meta">
+        {installation.detailDate ?? installation.dateOrYear}
+      </p>
       {installation.description ? (
         <p className="install-detail__description">
           {installation.description}
